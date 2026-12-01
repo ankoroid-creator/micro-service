@@ -1,14 +1,28 @@
 server:
-  port: 8082
+  port: ${PORT:8082}
 
 spring:
   application:
     name: course-service
+  cloud:
+    config:
+      enabled: false
   config:
-    import: optional:configserver:http://localhost:8888
+    import: "optional:configserver:"
+  datasource:
+    url: jdbc:h2:mem:coursedb;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    defer-datasource-initialization: true
+    hibernate:
+      ddl-auto: update
   sql:
     init:
       mode: always
       encoding: UTF-8
-  jpa:
-    defer-datasource-initialization: true
+
+eureka:
+  client:
+    enabled: false
