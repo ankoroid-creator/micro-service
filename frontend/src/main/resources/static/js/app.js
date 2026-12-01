@@ -1,7 +1,7 @@
 // Сайт онлайн-школы. Все данные — только через api-gateway: http://localhost:8080/api/<сервис>/...
 // Gateway по префиксу пути отправляет запрос нужному сервису (адрес сервиса берёт из Eureka).
 
-const API = 'http://localhost:8080/api';
+const API = 'https://micro-service-gpya.onrender.com/';
 
 let token = loadSaved('token');        // JWT от auth-service, отправляем в заголовке Authorization
 let currentUser = loadSaved('user');   // вошедший пользователь: {id, email, roles}
